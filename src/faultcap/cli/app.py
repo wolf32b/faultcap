@@ -259,6 +259,42 @@ def verify(
         raise typer.Exit(4)
 
 
+@app.command("diff")
+def diff_command(
+    first: Annotated[Path, typer.Argument(metavar="FIRST", help="A .fcap file.")],
+    second: Annotated[Path, typer.Argument(metavar="SECOND", help="Another .fcap file.")],
+    as_json: Annotated[bool, typer.Option("--json", help="Print the result as JSON.")] = False,
+) -> None:
+    """Compare two reports, for example from two CI jobs.
+
+    Shows which conditions differ and whether both contain the same failure.
+    Nothing from the reports is run, and this machine is not looked at.
+    """
+    from faultcap.capsule.archive import read_capsule
+    from faultcap.cli import render
+    from faultcap.verify.diff import diff
+
+    found = diff(read_capsule(first).report, read_capsule(second).report)
+    if not as_json:
+        render.difference(render.out(), found)
+        return
+    data = {
+        "same_failure": found.same_failure,
+        "failure": found.failure,
+        "checks": [
+            {
+                "name": item.name,
+                "level": item.level,
+                "first": item.captured,
+                "second": item.here,
+                "explanation": item.explanation,
+            }
+            for item in found.checks
+        ],
+    }
+    _write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+
+
 @app.command("replay", context_settings=_COMMAND_FIRST)
 def replay_command(
     report: ReportFile,

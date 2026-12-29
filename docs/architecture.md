@@ -13,7 +13,7 @@
 | `adapters` | One module per ecosystem, behind a small protocol |
 | `privacy` | Rules, known secret values and path placeholders |
 | `capsule` | Writing and validating `.fcap` files |
-| `verify` | Compatibility checks and replay |
+| `verify` | Compatibility checks, comparing two reports, and replay |
 | `exporters` | Markdown and JSON |
 | `schema.py` | Pydantic models of the report. The JSON Schema is generated from them |
 

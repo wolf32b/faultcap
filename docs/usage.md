@@ -77,6 +77,20 @@ Faultcap shows the command and asks before it runs. The answer is one of:
 
 Line numbers, times, durations, memory addresses and temporary paths are ignored in the comparison.
 
+## Compare two reports
+
+When something fails in one CI job but not in another, or with a different error, make a report in
+each and compare them:
+
+```console
+faultcap diff linux.fcap windows.fcap
+```
+
+The levels are the same as for `verify`, without `blocker`. Conditions that only one report recorded
+are `unknown`, because the other may have been made with other settings. The last line says whether
+both reports contain the same failure. Use `faultcap run --always` to get a report from a job that
+succeeds. Your own machine is not part of the comparison, so you can run this anywhere.
+
 ## When the command contains a secret
 
 The secret is removed from the report, so the captured command cannot run as it is. Supply your own:

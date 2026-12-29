@@ -21,7 +21,8 @@ from faultcap.core.fingerprint import Outcome
 from faultcap.errors import FaultcapError
 from faultcap.exporters.text import describe_result
 from faultcap.schema import Capsule, Fingerprint, Report
-from faultcap.verify.compat import VERDICT_TEXT, Assessment, Level, Verdict
+from faultcap.verify.compat import VERDICT_TEXT, Assessment, Check, Level, Verdict
+from faultcap.verify.diff import Difference
 from faultcap.verify.replay import Replay
 
 THEME = Theme(
@@ -219,13 +220,13 @@ def _fingerprint(console: Console, found: Fingerprint) -> None:
     pairs(console, rows)
 
 
-def assessment(console: Console, found: Assessment) -> None:
+def _checks(console: Console, checks: list[Check], left: str, right: str) -> None:
     table = Table(box=None, pad_edge=False, padding=(0, 2, 0, 0), header_style="muted")
     table.add_column("")
     table.add_column("Condition", no_wrap=True)
-    table.add_column("Captured", overflow="fold")
-    table.add_column("Here", overflow="fold")
-    for item in sorted(found.checks, key=lambda check: _ORDER.index(check.level)):
+    table.add_column(left, overflow="fold")
+    table.add_column(right, overflow="fold")
+    for item in sorted(checks, key=lambda check: _ORDER.index(check.level)):
         table.add_row(
             Text(item.level.value, _LEVEL_STYLE[item.level]),
             Text(item.name),
@@ -234,14 +235,16 @@ def assessment(console: Console, found: Assessment) -> None:
         )
     console.print(table)
     reasons = [
-        item
-        for item in found.checks
-        if item.explanation and item.level not in (Level.MATCH, Level.MINOR)
+        item for item in checks if item.explanation and item.level not in (Level.MATCH, Level.MINOR)
     ]
     if reasons:
         heading(console, "Why it matters")
         rows: list[tuple[str, str | Text]] = [(item.name, item.explanation) for item in reasons]
         pairs(console, rows)
+
+
+def assessment(console: Console, found: Assessment) -> None:
+    _checks(console, found.checks, "Captured", "Here")
     style = {Verdict.COMPATIBLE: "good", Verdict.UNCERTAIN: "warn", Verdict.BLOCKED: "bad"}
     console.print()
     console.print(
@@ -250,6 +253,13 @@ def assessment(console: Console, found: Assessment) -> None:
             f"  {VERDICT_TEXT[found.verdict]}",
         )
     )
+
+
+def difference(console: Console, found: Difference) -> None:
+    _checks(console, found.checks, "First", "Second")
+    style = {True: "good", False: "warn", None: "muted"}[found.same_failure]
+    console.print()
+    console.print(Text(found.failure, style))
 
 
 def replayed(console: Console, found: Replay, *, original: bool) -> None:

@@ -309,6 +309,29 @@ class TestInspectAndExport:
             assert "Traceback" not in result.stderr
 
 
+class TestDiff:
+    def test_same_command_twice(self, cli: Cli, broken: Path) -> None:
+        for name in "ab":
+            cli("run", "-o", name, "--", sys.executable, "app.py")
+        data = json.loads(cli("diff", "a.fcap", "b.fcap", "--json").stdout)
+        assert data["same_failure"] is True
+        assert {item["level"] for item in data["checks"]} <= {"match", "unknown"}
+
+    def test_table(self, cli: Cli, broken: Path, project: Path) -> None:
+        cli("run", "-o", "a", "--", sys.executable, "app.py")
+        craft(project / "b.fcap", ["no-such-tool"])
+        result = cli("diff", "a.fcap", "b.fcap")
+        assert result.returncode == 0, result.stderr
+        assert "First" in result.stdout
+        assert "different commands" in result.stdout
+
+    def test_damaged_file(self, cli: Cli, project: Path) -> None:
+        craft(project / "a.fcap", ["python"])
+        (project / "bad.fcap").write_bytes(b"PK\x03\x04junk")
+        for order in (("a.fcap", "bad.fcap"), ("bad.fcap", "a.fcap")):
+            assert cli("diff", *order).returncode == 3
+
+
 class TestVerify:
     def test_same_machine(self, cli: Cli, broken: Path, project: Path) -> None:
         cli("run", "-o", "a", "--", sys.executable, "app.py")
@@ -448,7 +471,7 @@ class TestSetup:
 
     @pytest.mark.parametrize(
         "name",
-        "run capture inspect verify replay export init config doctor version".split(),
+        "run capture inspect verify diff replay export init config doctor version".split(),
     )
     def test_every_command_has_help(self, name: str) -> None:
         result = CliRunner().invoke(app, [name, "--help"])

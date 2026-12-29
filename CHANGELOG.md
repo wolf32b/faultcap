@@ -3,6 +3,11 @@
 This project follows [Semantic Versioning](https://semver.org). Before 1.0, minor versions may contain
 breaking changes, which are listed here.
 
+## Unreleased
+
+- `faultcap diff` compares two reports: which conditions differ, and whether they contain the same
+  failure.
+
 ## 0.1.1 - 2026-12-29
 
 - Fixed: paths were redacted as secrets when Faultcap was started from a shell that exports `PWD` or

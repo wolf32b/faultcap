@@ -4,7 +4,7 @@ Last updated: 2026-12-29, for version 0.1.1. Created and led by Kareem, see [AUT
 
 ## Done
 
-- Commands: `run`, `capture`, `inspect`, `verify`, `replay`, `export`, `init`, `config`, `doctor`.
+- Commands: `run`, `capture`, `inspect`, `verify`, `diff`, `replay`, `export`, `init`, `config`, `doctor`.
 - The `.fcap` format, version 1, with a published JSON schema and a reader for untrusted files.
 - Redaction by known value, token shape, label and custom rule, a preview, and a final leak scan.
 - Integrations for Python, Node.js, Git and Docker.
@@ -53,5 +53,4 @@ The Docker integration is tested with a stand-in for the Docker client, not with
 
 1. Publish on PyPI.
 2. Recognise failures from Go, Rust and Java.
-3. Compare two reports with each other.
-4. Test on Windows 10 and Linux on Arm.
+3. Test on Windows 10 and Linux on Arm.

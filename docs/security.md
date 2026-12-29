@@ -4,7 +4,7 @@ To report a vulnerability, see [SECURITY.md](../SECURITY.md).
 
 ## Opening a report from someone else
 
-A `.fcap` file is untrusted input. `inspect`, `verify` and `export` never run anything from it.
+A `.fcap` file is untrusted input. `inspect`, `verify`, `diff` and `export` never run anything from it.
 
 | Threat | Protection |
 |---|---|

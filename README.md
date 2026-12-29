@@ -72,6 +72,7 @@ See [installation](docs/installation.md) for other ways, checksums and removal.
 | `faultcap capture` | Reports on the environment alone, or on a log file with `--log` |
 | `faultcap inspect REPORT` | Shows everything in a report |
 | `faultcap verify REPORT` | Compares the captured conditions with this machine and explains the differences |
+| `faultcap diff FIRST SECOND` | Compares two reports, for example from two CI jobs |
 | `faultcap replay REPORT` | Runs the captured command here, after asking, and compares the failures |
 | `faultcap export REPORT` | Converts a report to Markdown for an issue, or to JSON |
 | `faultcap init`, `config`, `doctor` | Create settings, show them, and check the installation |
@@ -140,8 +141,7 @@ concentrates on explaining why a failure does or does not carry over.
 
 ## Roadmap
 
-Next: publish to PyPI, recognise failures from more ecosystems (Go, Rust, Java), and compare two
-reports with each other. The [issue tracker](https://github.com/wolf32b/faultcap/issues) has the
+Next: publish to PyPI, and recognise failures from more ecosystems (Go, Rust, Java). The [issue tracker](https://github.com/wolf32b/faultcap/issues) has the
 details, and [PROJECT_STATUS.md](PROJECT_STATUS.md) lists what is done and what is missing.
 
 ## Contributing

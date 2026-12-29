@@ -20,7 +20,7 @@ from faultcap.core.capture import runtime_label
 from faultcap.core.session import Session
 from faultcap.privacy.paths import USER
 from faultcap.privacy.redactor import has_placeholder
-from faultcap.schema import Report
+from faultcap.schema import OsInfo, Report
 
 
 class Level(StrEnum):
@@ -78,7 +78,7 @@ def _numbers(version: str) -> list[int]:
     return [int(part) for part in re.findall(r"\d+", version.split("+")[0])[:4]]
 
 
-def _breaking(left: str, right: str, parts: int = 1) -> bool:
+def breaking(left: str, right: str, parts: int = 1) -> bool:
     """Whether two versions differ where incompatible changes are expected."""
     first, second = _numbers(left), _numbers(right)
     if parts == 1 and first[:1] == second[:1] == [0]:
@@ -169,8 +169,7 @@ def _check_git(report: Report, session: Session) -> Iterator[Check]:
         )
 
 
-def _check_os(report: Report) -> Iterator[Check]:
-    captured, here = report.os, collect_os()
+def check_os(captured: OsInfo, here: OsInfo) -> Iterator[Check]:
     if captured.family != here.family:
         yield Check(
             "Operating system",
@@ -304,7 +303,7 @@ def _check_runtimes(report: Report, local: Collected) -> Iterator[Check]:
         if captured.version != found.version:
             level = Level.MINOR
             parts = 2 if captured.name == "python" else 1
-            if captured.name in {"python", "node"} and _breaking(
+            if captured.name in {"python", "node"} and breaking(
                 captured.version, found.version, parts
             ):
                 level = Level.MAJOR
@@ -315,7 +314,7 @@ def _check_runtimes(report: Report, local: Collected) -> Iterator[Check]:
         yield Check(label, level, captured.version, found.version, explanation)
 
 
-def _packages_in_failure(report: Report) -> set[str]:
+def packages_in_failure(report: Report) -> set[str]:
     """Names of packages in the captured stack: ``rich/console.py`` or ``@a/b/x.js``."""
     found = set()
     for location in report.fingerprint.location if report.fingerprint else []:
@@ -327,7 +326,7 @@ def _packages_in_failure(report: Report) -> set[str]:
 def _check_dependencies(report: Report, local: Collected) -> Iterator[Check]:
     here = {(item.ecosystem, item.name): item.version for item in local.dependencies}
     captured = [item for item in report.dependencies if item.version is not None]
-    in_failure = _packages_in_failure(report)
+    in_failure = packages_in_failure(report)
     minor: list[str] = []
     missing_indirect: list[str] = []
     matched = 0
@@ -349,7 +348,7 @@ def _check_dependencies(report: Report, local: Collected) -> Iterator[Check]:
             )
         elif found is None:
             missing_indirect.append(item.name)
-        elif involved or (item.direct and _breaking(version, found)):
+        elif involved or (item.direct and breaking(version, found)):
             yield Check(
                 item.name,
                 Level.MAJOR,
@@ -410,7 +409,11 @@ def _check_environment(report: Report) -> Iterator[Check]:
 
 def assess(report: Report, session: Session) -> Assessment:
     """Check every captured condition against this machine. Runs no capsule content."""
-    checks = [*_check_project(report, session), *_check_git(report, session), *_check_os(report)]
+    checks = [
+        *_check_project(report, session),
+        *_check_git(report, session),
+        *check_os(report.os, collect_os()),
+    ]
     checks += _check_command(report, session)
     local = _collect_here(report, session)
     checks += _check_runtimes(report, local)
