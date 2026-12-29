@@ -1,13 +1,13 @@
 # Project status
 
-Last updated: 2026-12-29, for version 0.1.1. Created and led by Kareem, see [AUTHORS.md](AUTHORS.md).
+Last updated: 2026-12-29, for version 0.1.2. Created and led by Kareem, see [AUTHORS.md](AUTHORS.md).
 
 ## Done
 
 - Commands: `run`, `capture`, `inspect`, `verify`, `diff`, `replay`, `export`, `init`, `config`, `doctor`.
 - The `.fcap` format, version 1, with a published JSON schema and a reader for untrusted files.
 - Redaction by known value, token shape, label and custom rule, a preview, and a final leak scan.
-- Integrations for Python, Node.js, Git and Docker.
+- Integrations for Python, Node.js, Rust, Git and Docker.
 - Documentation, an example project, contribution guides and release automation.
 - One AI-assisted adversarial review of the privacy and archive code. It found 15 problems. All
   are fixed and have regression tests.
@@ -35,7 +35,7 @@ The Docker integration is tested with a stand-in for the Docker client, not with
   it misses.
 - `verify` compares conditions. It cannot see differences in databases, network services, hardware or
   time. `replay` is the only real test.
-- Failures are understood in detail for Python and Node.js. For other tools, Faultcap compares the
+- Failures are understood in detail for Python, Node.js and Rust. For other tools, Faultcap compares the
   last lines of output, so changing values there can turn "reproduced" into "similar".
 - Commands do not see a terminal, so full-screen and interactive programs do not work well.
 - Starting Faultcap takes 0.5 to 1.5 seconds, most of it loading the command line library.
@@ -43,14 +43,11 @@ The Docker integration is tested with a stand-in for the Docker client, not with
 
 ## Missing for 1.0
 
-- A release on PyPI. It needs a PyPI account with trusted publishing, described in
-  [CONTRIBUTING.md](CONTRIBUTING.md).
 - Feedback from real use, above all about redaction and about wrong verdicts from `verify`.
 - A decision on format changes after 1.0, including how old reports stay readable.
 - An outside security review.
 
 ## Next
 
-1. Publish on PyPI.
-2. Recognise failures from Go and Java.
-3. Test on Windows 10 and Linux on Arm.
+1. Recognise failures from Go and Java.
+2. Test on Windows 10 and Linux on Arm.

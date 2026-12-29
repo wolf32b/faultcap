@@ -13,8 +13,9 @@
 
 ## Use of AI
 
-The code, tests, documentation and graphics of versions 0.1.0 and 0.1.1 were produced with Claude Code, an AI
-coding assistant by Anthropic, working from Kareem's specification. This includes detailed design
+Apart from the Rust support, contributed by [@Pybsama](https://github.com/Pybsama), the code, tests,
+documentation and graphics of versions 0.1.0 to 0.1.2 were produced with Claude Code, an AI coding
+assistant by Anthropic, working from Kareem's specification. This includes detailed design
 choices and the pre-release review of the privacy and archive code. Commits made this way name Claude
 as co-author.
 

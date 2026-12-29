@@ -5,6 +5,9 @@ breaking changes, which are listed here.
 
 ## Unreleased
 
+## 0.1.2 - 2026-12-29
+
+- Faultcap is now on PyPI: `pipx install faultcap`.
 - `faultcap diff` compares two reports: which conditions differ, and whether they contain the same
   failure.
 - Recognise Rust panics and compiler errors with codes such as `E0308`. Record the `rustc` version

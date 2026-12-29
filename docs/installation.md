@@ -6,25 +6,23 @@ an environment with the project you are debugging, or even its Python version.
 ## Install a release
 
 ```console
-pipx install https://github.com/wolf32b/faultcap/releases/download/v0.1.1/faultcap-0.1.1-py3-none-any.whl
+pipx install faultcap
 ```
 
 With uv:
 
 ```console
-uv tool install https://github.com/wolf32b/faultcap/releases/download/v0.1.1/faultcap-0.1.1-py3-none-any.whl
+uv tool install faultcap
 ```
 
-`pip install` with the same address works inside any virtual environment.
-
-Faultcap is not on PyPI yet. If you find a package with this name there before this page says
-otherwise, it is not ours.
+`pip install faultcap` works inside any virtual environment.
 
 ## Check the download
 
-Each release has a `SHA256SUMS` file. Download it next to the wheel and run
+Each [release on GitHub](https://github.com/wolf32b/faultcap/releases) has the same files and a
+`SHA256SUMS` file. Download it next to the wheel and run
 `sha256sum --check --ignore-missing SHA256SUMS`, or in PowerShell compare it with
-`Get-FileHash faultcap-0.1.1-py3-none-any.whl`.
+`Get-FileHash faultcap-0.1.2-py3-none-any.whl`.
 
 ## Install the development version
 

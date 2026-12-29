@@ -54,8 +54,8 @@ files. Pick a directory without a personal name in its path. Please never edit a
 
 ## Releases, for maintainers
 
-1. Update the version in `src/faultcap/__init__.py`, `CHANGELOG.md`, and the download links in
-   `README.md` and `docs/installation.md`.
+1. Update the version in `src/faultcap/__init__.py`, `CHANGELOG.md`, and the file name in
+   `docs/installation.md`.
 2. Merge, wait for CI, then push a tag such as `v0.2.0`.
 3. The release workflow tests again, builds, and creates the GitHub release from the changelog.
 
@@ -65,8 +65,6 @@ To publish on PyPI as well, do this once:
    publisher: project `faultcap`, owner `wolf32b`, repository `faultcap`, workflow `release.yml`,
    environment `pypi`. This does not reserve the name, so release soon afterwards.
 2. Set the repository variable `PUBLISH_TO_PYPI` to `true`.
-3. In the next release, change the installation instructions in `README.md` and
-   `docs/installation.md` to `pipx install faultcap`.
 
 The links on the PyPI page point to the tag of the release, so they work once the tag is pushed.
 
