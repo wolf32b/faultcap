@@ -52,5 +52,5 @@ The Docker integration is tested with a stand-in for the Docker client, not with
 ## Next
 
 1. Publish on PyPI.
-2. Recognise failures from Go, Rust and Java.
+2. Recognise failures from Go and Java.
 3. Test on Windows 10 and Linux on Arm.

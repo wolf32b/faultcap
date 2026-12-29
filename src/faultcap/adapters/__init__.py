@@ -10,7 +10,13 @@ from faultcap.adapters.base import Adapter
 from faultcap.adapters.docker import DockerAdapter
 from faultcap.adapters.node import NodeAdapter
 from faultcap.adapters.python import PythonAdapter
+from faultcap.adapters.rust import RustAdapter
 
-ADAPTERS: tuple[Adapter, ...] = (PythonAdapter(), NodeAdapter(), DockerAdapter())
+ADAPTERS: tuple[Adapter, ...] = (
+    PythonAdapter(),
+    NodeAdapter(),
+    DockerAdapter(),
+    RustAdapter(),
+)
 
 __all__ = ["ADAPTERS", "Adapter"]

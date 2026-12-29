@@ -19,6 +19,10 @@ what your program printed.
 | Values of environment variables | Only those you list |
 | Commit, branch, number of changed files | Only with `--git` or `collect.git` |
 
+For Rust, Faultcap records the names and digests of `Cargo.toml`, `Cargo.lock`, `rust-toolchain.toml`
+and `rust-toolchain` in the project root when present. It skips the compiler version check when a
+toolchain file is present in the working directory or a parent. It does not run Cargo or list crates.
+
 It never contains source files, diffs, names of changed files, the Git remote, the names of other
 environment variables, your IP address or a hardware identifier. A traceback does quote the source
 lines it passes through.

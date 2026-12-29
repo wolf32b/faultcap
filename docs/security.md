@@ -18,9 +18,14 @@ A `.fcap` file is untrusted input. `inspect`, `verify`, `diff` and `export` neve
 | Contacting a server | A program path from the report is looked at only if it lies inside your checkout. On Windows, merely checking whether `\\server\share\x.exe` exists would send your credentials to that server |
 | Slow or huge values | Text lengths, list lengths and numbers are limited by the schema |
 
-`verify` looks up program names from the report on your `PATH`. It starts only known interpreters
-(`python`, `node`, `npm`, `docker`) found there, and only to ask for their version. It never starts a
-path given by the report.
+`verify` looks up program names from the report on your `PATH`. It starts only known tools
+(`python`, `node`, `npm`, `docker`, `rustc`) found there, and only to ask for their version. It never
+starts a path given by the report.
+
+Faultcap skips `rustc --version` if the working directory or any parent contains
+`rust-toolchain.toml` or `rust-toolchain`, or if it cannot check. These files can tell rustup to run
+a local compiler or download a toolchain. For other Rust probes Faultcap sets
+`RUSTUP_AUTO_INSTALL=0`.
 
 **The checksums detect damage, not forgery.** Anyone can create a valid capsule with any content.
 Reports are not signed, so trust one as much as you trust the person who sent it.
