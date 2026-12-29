@@ -1,12 +1,11 @@
 [build-system]
-requires = ["hatchling>=1.26"]
+requires = ["hatchling>=1.26", "hatch-fancy-pypi-readme>=24.1"]
 build-backend = "hatchling.build"
 
 [project]
 name = "faultcap"
-dynamic = ["version"]
+dynamic = ["readme", "version"]
 description = "Turn any failing command into a portable, privacy-safe report, and find out why it does or doesn't reproduce somewhere else."
-readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
@@ -65,6 +64,19 @@ include = [
     "/src", "/tests", "/docs/*.md", "/docs/schema",
     "/LICENSE", "/AUTHORS.md", "/README.md", "/CHANGELOG.md", "/pyproject.toml",
 ]
+
+# PyPI does not resolve links relative to the repository, so point them at the released version.
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+fragments = [{ path = "README.md" }]
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(\]\(|(?:src|href)=")(assets/[^)"]+)'
+replacement = '\1https://raw.githubusercontent.com/wolf32b/faultcap/v$HFPR_VERSION/\2'
+
+[[tool.hatch.metadata.hooks.fancy-pypi-readme.substitutions]]
+pattern = '(\]\(|href=")(?!https?:|#)([^)"]+)'
+replacement = '\1https://github.com/wolf32b/faultcap/blob/v$HFPR_VERSION/\2'
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

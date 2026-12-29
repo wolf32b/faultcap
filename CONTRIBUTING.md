@@ -59,8 +59,16 @@ files. Pick a directory without a personal name in its path. Please never edit a
 2. Merge, wait for CI, then push a tag such as `v0.2.0`.
 3. The release workflow tests again, builds, and creates the GitHub release from the changelog.
 
-To publish on PyPI as well, register `release.yml` as a trusted publisher for the project on PyPI with
-the environment name `pypi`, and set the repository variable `PUBLISH_TO_PYPI` to `true`.
+To publish on PyPI as well, do this once:
+
+1. On PyPI, open [Publishing](https://pypi.org/manage/account/publishing/) and add a pending GitHub
+   publisher: project `faultcap`, owner `wolf32b`, repository `faultcap`, workflow `release.yml`,
+   environment `pypi`. This does not reserve the name, so release soon afterwards.
+2. Set the repository variable `PUBLISH_TO_PYPI` to `true`.
+3. In the next release, change the installation instructions in `README.md` and
+   `docs/installation.md` to `pipx install faultcap`.
+
+The links on the PyPI page point to the tag of the release, so they work once the tag is pushed.
 
 ## Leadership and credit
 
