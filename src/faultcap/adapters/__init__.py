@@ -8,6 +8,7 @@ from __future__ import annotations
 
 from faultcap.adapters.base import Adapter
 from faultcap.adapters.docker import DockerAdapter
+from faultcap.adapters.go import GoAdapter
 from faultcap.adapters.java import JavaAdapter
 from faultcap.adapters.node import NodeAdapter
 from faultcap.adapters.python import PythonAdapter
@@ -17,6 +18,7 @@ ADAPTERS: tuple[Adapter, ...] = (
     PythonAdapter(),
     NodeAdapter(),
     DockerAdapter(),
+    GoAdapter(),
     RustAdapter(),
     JavaAdapter(),
 )

@@ -19,14 +19,15 @@ A `.fcap` file is untrusted input. `inspect`, `verify`, `diff` and `export` neve
 | Slow or huge values | Text lengths, list lengths and numbers are limited by the schema |
 
 `verify` looks up program names from the report on your `PATH`. It starts only known tools
-(`python`, `node`, `npm`, `docker`, `rustc`, `java`) found there, and only to ask for their version. It never
-starts a path given by the report. For the Java version probe, Faultcap blanks
+(`python`, `node`, `npm`, `docker`, `rustc`, `go`, `java`) found there, and only to ask for their version.
+It never starts a path given by the report. For the Java version probe, Faultcap blanks
 `JAVA_TOOL_OPTIONS`, `_JAVA_OPTIONS` and `JDK_JAVA_OPTIONS` to avoid loading extra JVM options or agents.
 
 Faultcap skips `rustc --version` if the working directory or any parent contains
 `rust-toolchain.toml` or `rust-toolchain`, or if it cannot check. These files can tell rustup to run
 a local compiler or download a toolchain. For other Rust probes Faultcap sets
-`RUSTUP_AUTO_INSTALL=0`.
+`RUSTUP_AUTO_INSTALL=0`. For the Go version probe, Faultcap sets `GOTOOLCHAIN=local` to prevent
+Go from downloading a different toolchain.
 
 **The checksums detect damage, not forgery.** Anyone can create a valid capsule with any content.
 Reports are not signed, so trust one as much as you trust the person who sent it.

@@ -114,6 +114,7 @@ Nothing in them runs unless you confirm the exact command. See the [threat model
 | Python | Interpreter, declared and indirect packages, lock files, tracebacks, pytest results |
 | Node.js | Runtime, installed versions of declared packages, lock files, error stacks |
 | Rust | `rustc` version when available, Cargo and toolchain files, panics and compiler errors with codes |
+| Go | `go` version when available, module files, panics and failed test diagnostics |
 | Java and Kotlin | Java runtime version, Maven and Gradle manifests, JVM stack traces and nested causes |
 | Git | Commit, branch and number of changed files. Off by default |
 | Docker | Client version and whether the command ran in a container. Docker is optional |
@@ -143,7 +144,7 @@ concentrates on explaining why a failure does or does not carry over.
 
 ## Roadmap
 
-Next: recognise failures from more ecosystems (Go). The
+Next: recognise failures from more ecosystems. The
 [issue tracker](https://github.com/wolf32b/faultcap/issues) has the
 details, and [PROJECT_STATUS.md](PROJECT_STATUS.md) lists what is done and what is missing.
 

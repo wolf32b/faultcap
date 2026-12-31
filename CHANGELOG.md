@@ -5,6 +5,8 @@ breaking changes, which are listed here.
 
 ## Unreleased
 
+- Recognise Go panics and failed test diagnostics, record the local Go version, and compare
+  Go module files by digest.
 - Recognise Java and Kotlin JVM stack traces, including nested causes. Record the Java version
   and compare Maven and Gradle manifests by digest.
 - `faultcap run -- COMMAND`, without options, starts faster.

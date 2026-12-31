@@ -19,6 +19,7 @@ _MARKERS = (
     "package.json",
     "setup.py",
     "requirements.txt",
+    "go.mod",
     "pom.xml",
     "build.gradle",
     "build.gradle.kts",
